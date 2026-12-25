@@ -2,41 +2,8 @@ import type { operations } from "../api/openapi";
 
 export type ApiRideDetail = operations["getRideById"]["responses"][200]["content"]["application/json"];
 export type ApiRideMetrics = operations["getRideMetricsById"]["responses"][200]["content"]["application/json"];
-
-export interface RideData {
-    rideid: number,
-    date: string
-    distance: number,
-    speedavg: number,
-    speedmax: number,
-    cadence: number,
-    hravg: number,
-    hrmax: number,
-    title: string,
-    poweravg: number,
-    powermax: number,
-    bikeid: number,
-    bikename: string,
-    stravaname: string,
-    stravaid: number,
-    comment: string,
-    elevationgain: number,
-    elapsedtime: number,
-    powernormalized: number,
-    intensityfactor: number,
-    tss: number,
-    matches: number | null,
-    trainer: number,
-    elevationloss: number,
-    datenotime: string | null,
-    device_name: string | null,
-    fracdim: number,
-    calculated_weight_kg: number | null | undefined;
-    cluster: string;
-    hrzones: number[];
-    powerzones: number[];
-    cadencezones: number[];
-}
+export type ApiRideList = operations["getRidesLastMonth"]["responses"][200]["content"]["application/json"];
+export type RideData = ApiRideList[number];
 
 export interface RideDataStrava{
     start_date_local: string,
@@ -538,8 +505,8 @@ export interface TagResult{
 }
 
 export interface Tagable{
-    tags?: string;
-    cluster?: string;
+    tags?: string | null;
+    cluster?: string | null;
     color?: string;
 }
 

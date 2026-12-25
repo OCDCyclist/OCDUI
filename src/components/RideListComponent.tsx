@@ -11,6 +11,7 @@ import { getUniqueTags } from '../utilities/tagUtilities';
 import LinearLoader from './loaders/LinearLoader';
 import { rideUrlHelper } from './formatters/rideUrlHelper';
 import RideDataFilter, { FilterObject } from './filters2/RideDataFilter';
+import type { ApiRideList } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type RideListComponentProps = {
@@ -87,7 +88,7 @@ const RideListComponent = ( { date, year, month, dow, dom, cluster, years, start
 
     setLoadingState({ loading: true, message: theMessage });
 
-    axios.get(url, {
+    axios.get<ApiRideList>(url, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

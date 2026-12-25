@@ -246,9 +246,9 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
     return <Typography variant="h6" component={"span"}>No ride data available.</Typography>;
   }
 
-  const handleFieldClick = (field: string, currentValue: string | number) => {
+  const handleFieldClick = (field: string, currentValue: string | number | null) => {
     setEditingField(field);
-    setEditValue(currentValue);
+    setEditValue(currentValue ?? '');
     setInputError(null); // Clear any previous errors when entering edit mode
   };
 
@@ -476,13 +476,13 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
   }
 
   const zoneDefinitionsHR =  getZoneValues(ZoneType.HR, userZones);
-  const zoneValuesHR = rideData.hrzones;
+  const zoneValuesHR = rideData.hrzones ?? [];
 
   const zoneDefinitionsPower = getZoneValues(ZoneType.Power, userZones);
-  const zoneValuesPower = rideData.powerzones;
+  const zoneValuesPower = rideData.powerzones ?? [];
 
   const zoneDefinitionsCadence = getZoneValues(ZoneType.Cadence, userZones);
-  const zoneValuesCadence = rideData.cadencezones;
+  const zoneValuesCadence = rideData.cadencezones ?? [];
 
   return (
     <Container maxWidth="xl" sx={{ marginY: 5 }}>
@@ -929,7 +929,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
                       />
                     ) : (
                       <span onClick={() => handleFieldClick('comment', rideData.comment)}>
-                        {`${ isTextPresent(rideData.comment) ? rideData.comment  : 'Click to add a comment'}`}
+                        {`${ isTextPresent(rideData.comment ?? '') ? rideData.comment : 'Click to add a comment'}`}
                       </span>
                     )}
                   </TableCell>

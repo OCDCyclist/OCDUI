@@ -1,4 +1,4 @@
-export const splitCommaSeparatedString = (input: string | undefined) => {
+export const splitCommaSeparatedString = (input: string | null | undefined) => {
     if (typeof input !== 'string') {
       return [];
     }

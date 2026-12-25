@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@mui/material/Link';
 
 interface StravaRideLinkProps {
-  stravaRideId: number;
+  stravaRideId: number | null;
   text?: string;
 }
 
