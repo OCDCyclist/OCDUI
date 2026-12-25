@@ -1,4 +1,4 @@
-import { FetchRideMetricsResult } from "../../types/types";
+import type { ApiRideMetrics, FetchRideMetricsResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchRideMetrics = async (token: string, rideid: number): Promise<FetchRideMetricsResult> => {
@@ -12,7 +12,7 @@ export const fetchRideMetrics = async (token: string, rideid: number): Promise<F
     });
 
     if (response.ok) {
-      const rideMetrics = await response.json();
+      const rideMetrics: ApiRideMetrics = await response.json();
       return { rideMetrics, error: null };
     } else {
       return { rideMetrics: [], error: 'Failed to fetch ride metrics' };

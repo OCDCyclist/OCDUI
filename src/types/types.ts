@@ -1,3 +1,8 @@
+import type { operations } from "../api/openapi";
+
+export type ApiRideDetail = operations["getRideById"]["responses"][200]["content"]["application/json"];
+export type ApiRideMetrics = operations["getRideMetricsById"]["responses"][200]["content"]["application/json"];
+
 export interface RideData {
     rideid: number,
     date: string
@@ -626,12 +631,7 @@ export const METRIC_CONFIG = {
 
 export type MetricKey = keyof typeof METRIC_CONFIG;
 
-export interface MetricRow {
-    metric: MetricKey;
-    period: number;
-    metric_value: number;
-    starttime: string;
-}
+export type MetricRow = ApiRideMetrics[number];
 
 export interface HRRRow {
     startindex: number;
