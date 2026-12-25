@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "buildfull": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit --project tsconfig.app.json --pretty false && tsc --noEmit --project tsconfig.node.json --pretty false",
+    "buildfull": "npm run typecheck && vite build",
     "api:types": "openapi-typescript",
     "lint": "eslint .",
     "preview": "vite preview"

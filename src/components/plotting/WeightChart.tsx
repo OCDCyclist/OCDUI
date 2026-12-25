@@ -87,26 +87,26 @@ const WeightChart: React.FC = () => {
           .map((entry) => new Date(entry.date).toLocaleDateString())
       : [];
 
-    const datasets = selectedMetrics
-      .map((metric) => {
+    const datasets = selectedMetrics.flatMap((metric) => {
         const config = METRIC_CONFIG[metric];
         const filteredEntries = weightData.filter(
           (entry) => entry[metric as keyof WeightData] != null
         );
 
-        return filteredEntries.length > 0
-          ? {
-              label: config.label,
-              data: filteredEntries.map(
-                (entry) => entry[metric as keyof WeightData]
-              ),
-              borderColor: config.color,
-              fill: false,
-              tension: 0.3,
-            }
-          : null;
-      })
-      .filter(Boolean);
+        if (filteredEntries.length === 0) {
+          return [];
+        }
+
+        return [{
+          label: config.label,
+          data: filteredEntries.map(
+            (entry) => entry[metric as keyof WeightData]
+          ),
+          borderColor: config.color,
+          fill: false,
+          tension: 0.3,
+        }];
+      });
 
     return { labels, datasets };
   }, [weightData, selectedMetrics]);

@@ -16,7 +16,7 @@ const TabPanel = ({ children, value, index }: { children: React.ReactNode; value
 
 const CenturiesComponent = () => {
   const [data1, setData1] = useState<Centuries[]>([]);
-  const [dataDetail, setDataDetail] = useState<RideDataWithTags[]>([]);
+  const [, setDataDetail] = useState<RideDataWithTags[]>([]);
   const [tabIndex, setTabIndex] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogInfo, setDialogInfo] = useState<{ year: number, month: number, day: number;} | null>(null);

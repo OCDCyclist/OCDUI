@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import axios from 'axios';
 import { Centuries, RideDataWithTags } from '../types/types';
-import { formatDate, formatInteger, formatNumber1 } from '../utilities/formatUtilities';
+import { formatInteger, formatNumber1 } from '../utilities/formatUtilities';
 import RideListComponent from './RideListComponent';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;

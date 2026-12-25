@@ -269,7 +269,7 @@ const RideListComponent = ( { date, year, month, dow, dom, cluster, years, start
 ];
 
   type RideDisplayColumn = {
-    key: keyof RideDataWithTags;
+    key: Exclude<keyof RideDataWithTags, 'hrzones' | 'powerzones' | 'cadencezones'>;
     label: string;
     justify: string;
     width: string;

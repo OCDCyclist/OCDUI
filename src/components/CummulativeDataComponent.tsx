@@ -109,22 +109,6 @@ const CummulativeDataComponent = ({ years }: CummulativeDataComponentProps) => {
     return `${month}/${day}/${year} ${dayOfWeek}`;
   }
 
-  const formatDate = (dateString: string | number) => {
-    const date = new Date(dateString);
-
-    const datePart = new Intl.DateTimeFormat('en-US', {
-      month: '2-digit',
-      day: '2-digit',
-      year: 'numeric',
-    }).format(date);
-
-    const weekdayPart = new Intl.DateTimeFormat('en-US', {
-      weekday: 'short',
-    }).format(date);
-
-    return `${datePart} ${weekdayPart}`;
-  };
-
   const formatNumber = (num: number) => {
     return new Intl.NumberFormat('en-US', {
       minimumFractionDigits: 1,
