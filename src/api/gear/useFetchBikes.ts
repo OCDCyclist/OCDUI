@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Bike } from "../../types/types";
+import type { ApiBikes, Bike } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function useFetchBikes(token: string) {
@@ -20,7 +20,7 @@ export function useFetchBikes(token: string) {
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiBikes = await response.json();
         setBikes(data);
         setError(null);
       } else {

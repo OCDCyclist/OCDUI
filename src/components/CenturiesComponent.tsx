@@ -16,7 +16,7 @@ import {
   Container,
 } from '@mui/material';
 import axios from 'axios';
-import { Centuries, RideDataWithTags } from '../types/types';
+import type { ApiCenturies, ApiRideList, Centuries, RideDataWithTags } from '../types/types';
 import { formatInteger, formatNumber1 } from '../utilities/formatUtilities';
 import RideListComponent from './RideListComponent';
 
@@ -62,7 +62,7 @@ const CenturiesComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios
-      .get(`${API_BASE_URL}/ocds/centuries`, {
+      .get<ApiCenturies>(`${API_BASE_URL}/ocds/centuries`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setData1(res.data))
@@ -72,7 +72,7 @@ const CenturiesComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios
-      .get(`${API_BASE_URL}/ocds/centuriesdetail`, {
+      .get<ApiRideList>(`${API_BASE_URL}/ocds/centuriesdetail`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setDataDetail(res.data))

@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Goal } from "../../types/types";
+import type { ApiGoals, Goal } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function useFetchGoals(token: string) {
@@ -20,7 +20,7 @@ export function useFetchGoals(token: string) {
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiGoals = await response.json();
         setGoals(data);
         setError(null);
       } else {

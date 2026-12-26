@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Tab, Tabs, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogTitle, DialogContent, Container } from '@mui/material';
 import axios from 'axios';
-import { Milestone_10K } from '../types/types';
+import type { ApiMilestones, Milestone_10K } from '../types/types';
 import { formatDate, formatInteger } from '../utilities/formatUtilities';
 import RideListComponent from './RideListComponent';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -27,7 +27,7 @@ const MilestonesComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/ocds/milestones/TenK`, {
+    axios.get<ApiMilestones>(`${API_BASE_URL}/ocds/milestones/TenK`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

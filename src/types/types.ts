@@ -3,6 +3,33 @@ import type { operations } from "../api/openapi";
 export type ApiRideDetail = operations["getRideById"]["responses"][200]["content"]["application/json"];
 export type ApiRideMetrics = operations["getRideMetricsById"]["responses"][200]["content"]["application/json"];
 export type ApiRideList = operations["getRidesLastMonth"]["responses"][200]["content"]["application/json"];
+export type ApiSegmentList = operations["getStarredSegments"]["responses"][200]["content"]["application/json"];
+export type ApiSegmentEfforts = operations["getSegmentEfforts"]["responses"][200]["content"]["application/json"];
+export type ApiSegmentEffortsByMonth = operations["getSegmentEffortsByMonth"]["responses"][200]["content"]["application/json"];
+export type ApiSegmentEffortsByDOW = operations["getSegmentEffortsByDOW"]["responses"][200]["content"]["application/json"];
+export type ApiRideSegmentEfforts = operations["getRideSegmentEfforts"]["responses"][200]["content"]["application/json"];
+export type ApiRideHRR = operations["getRideHrr"]["responses"][200]["content"]["application/json"];
+export type ApiRideMatches = operations["getRideMatches"]["responses"][200]["content"]["application/json"];
+export type ApiReferenceLevels = operations["getReferencePowerLevels"]["responses"][200]["content"]["application/json"];
+export type ApiPowerCurve = operations["getUserPowerCurve"]["responses"][200]["content"]["application/json"];
+export type ApiWeightHistory = operations["getWeightHistory"]["responses"][200]["content"]["application/json"];
+export type ApiUserZones = operations["getUserZones"]["responses"][200]["content"]["application/json"];
+export type ApiUserSettings = operations["getUserSettings"]["responses"][200]["content"]["application/json"];
+export type ApiBikes = operations["getBikes"]["responses"][200]["content"]["application/json"];
+export type ApiGoals = operations["getUserGoals"]["responses"][200]["content"]["application/json"];
+export type ApiClusterDefinitions = operations["getAllClusterDefinitions"]["responses"][200]["content"]["application/json"];
+export type ApiClusterCentroids = operations["getAllClusterCentroids"]["responses"][200]["content"]["application/json"];
+export type ApiYearAndMonth = operations["getYearAndMonthMetrics"]["responses"][200]["content"]["application/json"];
+export type ApiYearAndDOW = operations["getYearAndDayOfWeekMetrics"]["responses"][200]["content"]["application/json"];
+export type ApiMonthAndDOM = operations["getMonthAndDayOfMonthMetrics"]["responses"][200]["content"]["application/json"];
+export type ApiCumulativeData = operations["getCumulativeMetrics"]["responses"][200]["content"]["application/json"];
+export type ApiIndoorOutdoorData = operations["getOutdoorIndoorByMonth"]["responses"][200]["content"]["application/json"];
+export type ApiRideDayFractions = operations["getRideDayFractions"]["responses"][200]["content"]["application/json"];
+export type ApiRiderSummary = operations["getRiderSummary"]["responses"][200]["content"]["application/json"];
+export type ApiOneDayStreaks = operations["getOneDayStreaks"]["responses"][200]["content"]["application/json"];
+export type ApiSevenDayStreaks = operations["getSevenDayStreaks"]["responses"][200]["content"]["application/json"];
+export type ApiMilestones = operations["getTenThousandMileMilestones"]["responses"][200]["content"]["application/json"];
+export type ApiCenturies = operations["getRiderCenturies"]["responses"][200]["content"]["application/json"];
 export type RideData = ApiRideList[number];
 
 export interface RideDataStrava{
@@ -380,114 +407,19 @@ export interface YearAndMonthData {
     dec_max_power: number;
 }
 
-export interface SegmentData {
-    id: number,
-    name: string
-    distance: number,
-    average_grade: number,
-    maximum_grade: number,
-    elevation_high: number,
-    elevation_low: number,
-    total_elevation_gain: number,
-    total_elevation_loss: number,
-    climb_category: number,
-    effort_count: number,
-    total_effort_count: number,
-    athlete_count: number,
-    starred_date: string,
-    pr_time: number,
-    pr_date: string,
-}
+export type SegmentData = ApiSegmentList[number];
 
-export interface SegmentEffort {
-    rank: number,
-    id: number,
-    strava_effortid: number,
-    strava_rideid: number,
-    segment_name: string
-    distance: number,
-    total_elevation_gain: number,
-    start_date: string,
-    elapsed_time: number,
-    moving_time: number,
-    average_cadence: number,
-    average_watts: number,
-    average_heartrate: number,
-    max_heartrate: number,
-    start_index: number,
-    end_index: number,
-}
+export type SegmentEffort = ApiSegmentEfforts[number];
 
-export interface SegmentEffortByMonth{
-    id: number,
-    segmentname: string,
-    january: number,
-    february: number,
-    march: number,
-    april: number,
-    may: number,
-    june: number,
-    july: number,
-    august: number,
-    september: number,
-    october: number,
-    november: number,
-    december: number,
-    totalattempts: number,
-    [key: string]: string | number; // Add index signature for string keys
-}
+export type SegmentEffortByMonth = ApiSegmentEffortsByMonth[number];
 
-export interface SegmentEffortByDOW{
-    id: number,
-    segmentname: string,
-    monday: number,
-    tuesday: number,
-    wednesday: number,
-    thursday: number,
-    friday: number,
-    saturday: number,
-    sunday: number,
-    totalattempts: number,
-    [key: string]: string | number; // Add index signature for string keys
-}
+export type SegmentEffortByDOW = ApiSegmentEffortsByDOW[number];
 
-export interface SegmentEffortMini {
-    id: number;
-    name: string;
-    elapsed_time: number;
-    moving_time: number;
-    starttime: string;
-    endtime: string;
-    average_watts: number;
-    average_heartrate: number;
-    max_heartrate: number;
-    effort_count: number;
-    rank: number;
-}
+export type SegmentEffortMini = ApiRideSegmentEfforts[number];
 
-export interface ClusterDefinition {
-    clusterid: number,
-    startyear: number,
-    endyear: number
-    clustercount: number,
-    fields: string,
-    active: boolean,
-}
+export type ClusterDefinition = ApiClusterDefinitions[number];
 
-export interface CentroidDefinition {
-    clusterid: number,
-    startyear: number,
-    endyear: number
-    cluster: number,
-    distance: number,
-    speedavg: number,
-    elevationgain: number,
-    hravg: number,
-    powernormalized: number,
-    name: string,
-    color: string,
-    ride_count: number,
-}
+export type CentroidDefinition = ApiClusterCentroids[number];
 
 export interface CentroidSelectorData {
     clusterid: number,
@@ -525,10 +457,7 @@ export interface FetchSimilarRidesResult {
     error: string | null;
 }
 
-export interface UserZone{
-    zonetype: string;
-    zonevalues: string;
-}
+export type UserZone = ApiUserZones[number];
 
 export interface FetchUserZoneResult {
     zones: UserZone[];
@@ -600,66 +529,15 @@ export type MetricKey = keyof typeof METRIC_CONFIG;
 
 export type MetricRow = ApiRideMetrics[number];
 
-export interface HRRRow {
-    startindex: number;
-    endindex: number;
-    idxpeakpower: number;
-    idxhrpeak: number;
-    idxstoppedaling: number;
-    peakpower: number;
-    hrpeak: number;
-    hrr60: number;
-    hrr120: number;
-    tau: number;
-}
+export type HRRRow = ApiRideHRR[number];
 
-export interface PowerCurveData {
-    duration_seconds: number;
-    max_power_watts: number;
-    max_power_wkg: number;
-    period: string;
-    rideid: number;
-    date: string;
-    stravaid: number;
-    title: string;
-}
+export type PowerCurveData = ApiPowerCurve[number];
 
-export interface MatchRow {
-    type: string;
-    period: number;
-    targetpower: number;
-    actualperiod: number;
-    maxaveragepower: number;
-    averagepower: number;
-    peakpower: number;
-    averageheartrate: number;
-    starttime: string;
-}
+export type MatchRow = ApiRideMatches[number];
 
-export interface WeightData{
-    date: string;
-    weight: number;
-    weight7: number;
-    weight30: number;
-    weight365: number;
-    bodyfatfraction: number;
-    bodyfatfraction7: number;
-    bodyfatfraction30: number;
-    bodyfatfraction365: number;
-    bodyh2ofraction: number;
-    bodyh2ofraction7: number;
-    bodyh2ofraction30: number;
-    bodyh2ofraction365: number;
-}
+export type WeightData = ApiWeightHistory[number];
 
-export interface ReferenceLevel {
-	level: string,
-	rank: number,
-	sec0005: number,
-	sec0060: number,
-	sec0300: number,
-	sec1200: number
-}
+export type ReferenceLevel = ApiReferenceLevels[number];
 
 export enum LocationId {
     Segments = 1,
@@ -693,41 +571,7 @@ export type FormatDateParams = {
     trainer?: boolean; // true for trainer rides, false for outdoor rides
 };
 
-export interface CumulativeData {
-    ride_date: string;
-    moving_total_distance1: number;
-    moving_total_elevationgain1: number;
-    moving_total_elapsedtime1: number;
-    moving_hr_average1: number;
-    moving_power_average1: number;
-    moving_total_distance7: number;
-    moving_total_elevationgain7: number;
-    moving_total_elapsedtime7: number;
-    moving_hr_average7: number;
-    moving_power_average7: number;
-    moving_total_distance30: number;
-    moving_total_elevationgain30: number;
-    moving_total_elapsedtime30: number;
-    moving_hr_average30: number;
-    moving_power_average30: number;
-    moving_total_distance365: number;
-    moving_total_elevationgain365: number;
-    moving_total_elapsedtime365: number;
-    moving_hr_average365: number;
-    moving_power_average365: number;
-    moving_total_distancealltime: number;
-    moving_total_elevationgainalltime: number;
-    moving_total_elapsedtimealltime: number;
-    moving_hr_averagealltime: number;
-    moving_power_averagealltime: number;
-    total_tss: number;
-    fatigue: number;
-    fitness: number;
-    form: number;
-    tss30: number;
-    runconsecutivedays: number;
-    run7days200: number;
-}
+export type CumulativeData = ApiCumulativeData[number];
 
 export enum ZoneType {
     HR = "HR",
@@ -735,37 +579,15 @@ export enum ZoneType {
     Cadence = "Cadence",
 }
 
-export interface Streak_1_Day {
-    start_date: string,
-    end_date: string,
-    streak_length: number,
-}
+export type Streak_1_Day = ApiOneDayStreaks[number];
 
-export interface Streak_7_Day {
-    start_date: string,
-    end_date: string,
-    streak_length: number,
-}
+export type Streak_7_Day = ApiSevenDayStreaks[number];
 
-export interface Milestone_10K {
-    ride_date: string,
-    distance_miles: number,
-}
+export type Milestone_10K = ApiMilestones[number];
 
-export interface Centuries {
-    year: number,
-    month: number,
-    day: number,
-    total_distance: number,
-}
+export type Centuries = ApiCenturies[number];
 
-export interface Setting {
-  riderid: number;
-  property: string;
-  date: string;
-  propertyvaluestring: string | null;
-  propertyvalue: number;
-}
+export type Setting = ApiUserSettings[number];
 
 export interface GroupedSetting {
   property: string;
@@ -774,37 +596,8 @@ export interface GroupedSetting {
   all: Setting[];
 }
 
-export type Bike = {
-  bikeid: number;
-  bikename: string;
-  brand: string;
-  make: string;
-  isdefault: boolean;
-  retired: boolean;
-  stravaname: string;
-  stravaid: string;
-  rides: number;
-  distance: number;
-  hours: number;
-  earliest: string;
-  latest: string;
-};
+export type Bike = ApiBikes[number];
 
-export type Goal = {
-  ridergoalid: number;
-  goalid: number;
-  type: string;
-  week: number;
-  month: number;
-  year: number;
-};
+export type Goal = ApiGoals[number];
 
-export type IndoorOutdoorData = {
-  year: number;
-  month: number; // 1–12
-  distance_outdoor: number;
-  distance_indoor: number;
-  total_distance: number;
-  pct_outdoor: number;
-  pct_indoor: number;
-};
+export type IndoorOutdoorData = ApiIndoorOutdoorData[number];

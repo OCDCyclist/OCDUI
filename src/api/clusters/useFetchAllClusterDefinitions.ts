@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ClusterDefinition } from "../../types/types";
+import type { ApiClusterDefinitions, ClusterDefinition } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useFetchAllClusterDefinitions = (token: string) => {
@@ -22,7 +22,7 @@ export const useFetchAllClusterDefinitions = (token: string) => {
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiClusterDefinitions = await response.json();
         setData(data);
       } else {
         setError("Failed to make all cluster definition request");

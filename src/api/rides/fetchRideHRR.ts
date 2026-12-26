@@ -1,4 +1,4 @@
-import { FetchRideHRRsResult } from "../../types/types";
+import type { ApiRideHRR, FetchRideHRRsResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchRideHRR = async (token: string, rideid: number): Promise<FetchRideHRRsResult> => {
@@ -12,7 +12,7 @@ export const fetchRideHRR = async (token: string, rideid: number): Promise<Fetch
     });
 
     if (response.ok) {
-      const rideHRR = await response.json();
+      const rideHRR: ApiRideHRR = await response.json();
       return { rideHRR, error: null };
     } else {
       return { rideHRR: [], error: 'Failed to fetch ride HRR data' };

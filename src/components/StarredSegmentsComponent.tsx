@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogContent, Container, Link,TableCellProps, Box } from '@mui/material';
 import axios from 'axios';
 import { formatDate, formatElapsedTime, formatInteger, formatNumber } from '../utilities/formatUtilities';
-import { LocationId, SegmentDataWithTags } from '../types/types';
+import type { ApiSegmentList, SegmentDataWithTags } from '../types/types';
+import { LocationId } from '../types/types';
 import TagChips from './TagChips';
 import TagSelector from './TagSelector';
 import { splitCommaSeparatedString } from '../utilities/stringUtilities';
@@ -42,7 +43,7 @@ const StarredSegmentsComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/segment/starred`, {
+    axios.get<ApiSegmentList>(`${API_BASE_URL}/segment/starred`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import axios from 'axios';
 import SegmentEffortListComponent from './SegmentEffortListComponent';
-import { SegmentEffortByDOWWithTags } from '../types/types';
+import type { ApiSegmentEffortsByDOW, SegmentEffortByDOWWithTags } from '../types/types';
 import TagChips from './TagChips';
 import TagFilter from './TagFilter';
 import { filterByTag, getUniqueTags } from '../utilities/tagUtilities';
@@ -29,7 +29,7 @@ const months = [
   { key: 'friday', label: 'Fri', num: 5 },
   { key: 'saturday', label: 'Sat', num: 6 },
   { key: 'sunday', label: 'Sun', num: 7 },
-];
+] as const;
 
 const StarredSegmentsComponentByDOW: React.FC = () => {
   const [data, setData] = useState<SegmentEffortByDOWWithTags[]>([]);
@@ -54,7 +54,7 @@ const StarredSegmentsComponentByDOW: React.FC = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios
-      .get(`${API_BASE_URL}/segment/byDOW`, {
+      .get<ApiSegmentEffortsByDOW>(`${API_BASE_URL}/segment/byDOW`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,

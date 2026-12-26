@@ -1,4 +1,4 @@
-import { FetchRideSegmentEffortResult } from "../../types/types";
+import type { ApiRideSegmentEfforts, FetchRideSegmentEffortResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchRideSegmentEfforts = async (token: string, rideid: number): Promise<FetchRideSegmentEffortResult> => {
@@ -12,7 +12,7 @@ export const fetchRideSegmentEfforts = async (token: string, rideid: number): Pr
     });
 
     if (response.ok) {
-      const segmentEfforts = await response.json();
+      const segmentEfforts: ApiRideSegmentEfforts = await response.json();
       return { segmentEfforts, error: null };
     } else {
       return { segmentEfforts: [], error: 'Failed to fetch segment efforts' };

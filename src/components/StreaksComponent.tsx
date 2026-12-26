@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Tab, Tabs, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogTitle, DialogContent, Container } from '@mui/material';
 import axios from 'axios';
-import { Streak_1_Day, Streak_7_Day } from '../types/types';
+import type { ApiOneDayStreaks, ApiSevenDayStreaks, Streak_1_Day, Streak_7_Day } from '../types/types';
 import { formatInteger, formatDateUTCAsLocal } from '../utilities/formatUtilities';
 import RideListComponent from './RideListComponent';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -32,7 +32,7 @@ const StreaksComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/ocds/streaks/1`, {
+    axios.get<ApiOneDayStreaks>(`${API_BASE_URL}/ocds/streaks/1`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',
@@ -46,7 +46,7 @@ const StreaksComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/ocds/streaks/7days200`, {
+    axios.get<ApiSevenDayStreaks>(`${API_BASE_URL}/ocds/streaks/7days200`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

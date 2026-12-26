@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { CentroidDefinition } from "../../types/types";
+import type { ApiClusterCentroids, CentroidDefinition } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useFetchAllClusterCentroids = (token: string) => {
@@ -21,7 +21,7 @@ export const useFetchAllClusterCentroids = (token: string) => {
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiClusterCentroids = await response.json();
         setData(data);
       } else {
         setError("Failed to make all cluster centroids request");

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Container, Checkbox, FormGroup, FormControlLabel, Button, TableCellProps, Typography } from '@mui/material';
 import axios from 'axios';
 import { formatDate, formatElapsedTime, formatInteger, formatNumber } from '../utilities/formatUtilities';
-import { SegmentEffort } from '../types/types';
+import type { ApiSegmentEfforts, SegmentEffort } from '../types/types';
 import { dayFilterDefault, daysOfWeek, monthsOfYear } from '../utilities/daysOfWeek';
 import StravaEffortLink from './StravaEffortLink';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -63,7 +63,7 @@ const SegmentEffortListComponent = ({ segmentId, month, dow }: SegmentEffortList
     setLoading(true);
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/segment/efforts/${segmentId}`, {
+    axios.get<ApiSegmentEfforts>(`${API_BASE_URL}/segment/efforts/${segmentId}`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import axios from 'axios';
 import SegmentEffortListComponent from './SegmentEffortListComponent';
-import { SegmentEffortByMonthWithTags } from '../types/types';
+import type { ApiSegmentEffortsByMonth, SegmentEffortByMonthWithTags } from '../types/types';
 import TagChips from './TagChips';
 import TagFilter from './TagFilter';
 import { filterByTag, getUniqueTags } from '../utilities/tagUtilities';
@@ -34,7 +34,7 @@ const months = [
   { key: 'october', label: 'Oct', num: 10 },
   { key: 'november', label: 'Nov', num: 11 },
   { key: 'december', label: 'Dec', num: 12 },
-];
+] as const;
 
 const StarredSegmentsComponentByMonth: React.FC = () => {
   const [data, setData] = useState<SegmentEffortByMonthWithTags[]>([]);
@@ -59,7 +59,7 @@ const StarredSegmentsComponentByMonth: React.FC = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios
-      .get(`${API_BASE_URL}/segment/byMonth`, {
+      .get<ApiSegmentEffortsByMonth>(`${API_BASE_URL}/segment/byMonth`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,

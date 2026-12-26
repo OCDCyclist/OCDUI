@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PowerCurveData } from "../../types/types";
+import type { ApiPowerCurve, PowerCurveData } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 
@@ -23,7 +23,7 @@ export const useFetchPowerCurves = (token: string) => {
         });
 
         if (response.ok) {
-          const data = await response.json();
+          const data: ApiPowerCurve = await response.json();
           setData(data);
         } else {
           setError("Failed to make power curve request");
