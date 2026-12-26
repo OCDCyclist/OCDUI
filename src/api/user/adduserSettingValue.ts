@@ -1,5 +1,6 @@
 // src/hooks/useAddUserSettingValue.ts
 import { useState } from "react";
+import type { ApiAddSettingRequest, ApiAddSettingResponse } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function useAddUserSettingValue() {
@@ -12,16 +13,19 @@ export function useAddUserSettingValue() {
 
     try {
       const token = localStorage.getItem("token");
+      const payload: ApiAddSettingRequest = { property, value };
       const res = await fetch(`${API_BASE_URL}/user/addUserSettingValue`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ property, value }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) throw new Error("Failed to add user setting value.");
+      const savedSetting: ApiAddSettingResponse = await res.json();
+      if (!savedSetting) throw new Error("The setting was not returned after saving.");
       setLoading(false);
       return true;
     } catch (err: unknown) {

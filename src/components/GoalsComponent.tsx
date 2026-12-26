@@ -118,9 +118,12 @@ const GoalsComponent = () => {
 
   const handleSaveGoal = async () => {
     if (!editGoal || selectedGoal == null) return;
-    const goalToSave: Goal = {
-      ...selectedGoal,
-      ...editGoal,
+    const goalToSave = {
+      ridergoalid: editGoal.ridergoalid ?? selectedGoal.ridergoalid,
+      goalid: editGoal.goalid ?? selectedGoal.goalid,
+      week: editGoal.week ?? selectedGoal.week,
+      month: editGoal.month ?? selectedGoal.month,
+      year: editGoal.year ?? selectedGoal.year,
     };
 
     const success = await addUpdateGoal(goalToSave);

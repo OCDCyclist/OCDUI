@@ -30,6 +30,27 @@ export type ApiOneDayStreaks = operations["getOneDayStreaks"]["responses"][200][
 export type ApiSevenDayStreaks = operations["getSevenDayStreaks"]["responses"][200]["content"]["application/json"];
 export type ApiMilestones = operations["getTenThousandMileMilestones"]["responses"][200]["content"]["application/json"];
 export type ApiCenturies = operations["getRiderCenturies"]["responses"][200]["content"]["application/json"];
+export type ApiAddBikeRequest = operations["addUpdateBike"]["requestBody"]["content"]["application/json"];
+export type ApiAddBikeResponse = operations["addUpdateBike"]["responses"][200]["content"]["application/json"];
+export type ApiAddGoalRequest = operations["addUpdateGoal"]["requestBody"]["content"]["application/json"];
+export type ApiAddGoalResponse = operations["addUpdateGoal"]["responses"][200]["content"]["application/json"];
+export type ApiAddSettingRequest = operations["addUserSettingValue"]["requestBody"]["content"]["application/json"];
+export type ApiAddSettingResponse = operations["addUserSettingValue"]["responses"][200]["content"]["application/json"];
+export type ApiAddWeightRequest = operations["addWeight"]["requestBody"]["content"]["application/json"];
+export type ApiAddWeightResponse = NonNullable<operations["addWeight"]["responses"][200]["content"]["application/json"]>;
+export type ApiAddTagRequest = operations["addTag"]["requestBody"]["content"]["application/json"];
+export type ApiAddTagResponse = NonNullable<operations["addTag"]["responses"][200]["content"]["application/json"]>;
+export type ApiSaveTagAssignmentsRequest = operations["saveTagAssignments"]["requestBody"]["content"]["application/json"];
+export type ApiAddRideRequest = operations["addRide"]["requestBody"]["content"]["application/json"];
+export type ApiAddRideResponse = operations["addRide"]["responses"][201]["content"]["application/json"];
+export type ApiUpdateRideRequest = operations["updateRide"]["requestBody"]["content"]["application/json"];
+export type ApiUpdateRideResponse = operations["updateRide"]["responses"][200]["content"]["application/json"];
+export type ApiUpdateClusterRequest = operations["updateClusterDefinition"]["requestBody"]["content"]["application/json"];
+export type ApiSetCentroidNameRequest = operations["setClusterCentroidName"]["requestBody"]["content"]["application/json"];
+export type ApiSetCentroidColorRequest = operations["setClusterCentroidColor"]["requestBody"]["content"]["application/json"];
+export type ApiLoginRequest = operations["loginRider"]["requestBody"]["content"]["application/json"];
+export type ApiLoginResponse = operations["loginRider"]["responses"][200]["content"]["application/json"];
+export type ApiRefreshCumulativesRequest = operations["refreshCumulativeMetrics"]["requestBody"]["content"]["application/json"];
 export type RideData = ApiRideList[number];
 
 export interface RideDataStrava{

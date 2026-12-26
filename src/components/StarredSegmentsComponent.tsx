@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogContent, Container, Link,TableCellProps, Box } from '@mui/material';
 import axios from 'axios';
 import { formatDate, formatElapsedTime, formatInteger, formatNumber } from '../utilities/formatUtilities';
-import type { ApiSegmentList, SegmentDataWithTags } from '../types/types';
+import type { ApiSaveTagAssignmentsRequest, ApiSegmentList, SegmentDataWithTags } from '../types/types';
 import { LocationId } from '../types/types';
 import TagChips from './TagChips';
 import TagSelector from './TagSelector';
@@ -128,13 +128,15 @@ const StarredSegmentsComponent = () => {
 
   const handleOnSaveTags = (locationId : number | string | null, assignmentId : number | string | null, tags: string[]) =>{
     const token = localStorage.getItem('token');
+    if (locationId == null || assignmentId == null) return;
+    const payload: ApiSaveTagAssignmentsRequest = {
+      locationId: Number(locationId),
+      assignmentId: Number(assignmentId),
+      tags,
+    };
     axios.post(
       `${API_BASE_URL}/user/saveTagAssignments`,
-      {
-        locationId,
-        assignmentId,
-        tags
-      },
+      payload,
       {
         headers: {
           'Content-Type': 'application/json',

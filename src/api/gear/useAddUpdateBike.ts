@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Bike } from "../../types/types";
+import type { ApiAddBikeRequest, ApiAddBikeResponse } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function useAddUpdateBike() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const addUpdateBike = async (bike: Bike): Promise<boolean> => {
+  const addUpdateBike = async (bike: ApiAddBikeRequest): Promise<boolean> => {
     setLoading(true);
     setError(null);
 
@@ -22,6 +22,8 @@ export function useAddUpdateBike() {
       });
 
       if (!res.ok) throw new Error("Failed to add or update bike.");
+      const savedBike: ApiAddBikeResponse = await res.json();
+      if (!savedBike) throw new Error("The bike was not returned after saving.");
       setLoading(false);
       return true;
     } catch (err: unknown) {

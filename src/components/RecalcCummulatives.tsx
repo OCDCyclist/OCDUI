@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { isTokenValid } from '../utilities/jwtUtils';
+import type { ApiRefreshCumulativesRequest } from '../types/types';
 import {
   Container,
   TextField,
@@ -42,7 +43,7 @@ const RecalcCummulatives: React.FC = () => {
 
     const formattedDateTime = `${date}`;
     // Build the payload
-    const payload = {
+    const payload: ApiRefreshCumulativesRequest = {
       date: formattedDateTime
     };
 

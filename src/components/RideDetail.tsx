@@ -45,6 +45,7 @@ import { fetchRideSegmentEfforts } from '../api/rides/fetchRideSegmentEfforts';
 import SimilarRides from './SimilarRides';
 import { useRideFieldUpdate } from '../api/rides/useRideFieldUpdate';
 import HRRTable from './HRRTable';
+import type { ApiUpdateRideRequest, ApiUpdateRideResponse } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const TabPanel = ({ children, value, index }: { children: React.ReactNode; value: number; index: number }) => {
@@ -71,7 +72,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
   const [rideMatches, setRideMatches] = useState<MatchRow[]>([]); // For match data
   const [bikes, setBikes] = useState<Bike[]>([]); // Bikes data
   const [elapsedTime, setElapsedTime] = useState<number>(0);
-  const [editingField, setEditingField] = useState<string | null>(null);
+  const [editingField, setEditingField] = useState<keyof ApiUpdateRideRequest | null>(null);
   const [editValue, setEditValue] = useState<string | number >('');
   const [inputError, setInputError] = useState<string | null>(null); // Tracks validation errors
   const [loading, setLoading] = useState<boolean>(false); // For loading state when updating
@@ -246,7 +247,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
     return <Typography variant="h6" component={"span"}>No ride data available.</Typography>;
   }
 
-  const handleFieldClick = (field: string, currentValue: string | number | null) => {
+  const handleFieldClick = (field: keyof ApiUpdateRideRequest, currentValue: string | number | null) => {
     setEditingField(field);
     setEditValue(currentValue ?? '');
     setInputError(null); // Clear any previous errors when entering edit mode
@@ -256,7 +257,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
     setEditValue(e.target.value);
   };
 
-  const handleSave = async (field: string) => {
+  const handleSave = async (field: keyof ApiUpdateRideRequest) => {
     if (!validateInput(field, editValue)) {
       return;
     }
@@ -265,13 +266,14 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
 
     try {
       const url = `${API_BASE_URL}/ride/${rideData.rideid}/update`;
+      const payload = { [field]: editValue.toString() } as ApiUpdateRideRequest;
       const response = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`, // Include token in Authorization header
         },
-        body: JSON.stringify({ [field]: editValue.toString() }),
+        body: JSON.stringify(payload),
       });
 
       setEditingField(null);
@@ -279,7 +281,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
       setInputError(null);
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiUpdateRideResponse = await response.json();
         setRideData(data);
         onRideUpdated();
         setLoading(false);
@@ -299,7 +301,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`, // Include token in Authorization header
       },
-      body: JSON.stringify({ [field]: editValue }),
+      body: JSON.stringify({ [field]: editValue } as ApiUpdateRideRequest),
     });
 
     setEditingField(null);
@@ -317,13 +319,14 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
 
     try {
       const url = `${API_BASE_URL}/ride/${rideData.rideid}/update`;
+      const payload: ApiUpdateRideRequest = { elapsedtime: elapsedTime.toString() };
       const response = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`, // Include token in Authorization header
         },
-        body: JSON.stringify({ ["elapsedtime"]: elapsedTime.toString() }),
+        body: JSON.stringify(payload),
       });
 
       setEditingField(null);
@@ -331,7 +334,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
       setInputError(null);
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiUpdateRideResponse = await response.json();
         setRideData(data);
         setLoading(false);
       } else {
@@ -350,7 +353,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ "elapsedtime": editValue }),
+      body: JSON.stringify({ elapsedtime: editValue } as ApiUpdateRideRequest),
     });
 
     setEditingField(null);
@@ -358,7 +361,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
     setInputError(null);
   };
 
-  const validateInput = (field: string, value: string | number) => {
+  const validateInput = (field: keyof ApiUpdateRideRequest, value: string | number) => {
     switch (field) {
       case 'title':
       case 'comment':{

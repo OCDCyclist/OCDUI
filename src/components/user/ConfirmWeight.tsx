@@ -4,17 +4,17 @@ import { Container, Paper, Typography, Grid } from '@mui/material';
 // Define the WeightReading interface
 interface WeightReading {
   date: string;
-  weight: string;
-  bodyfatfraction: string;
-  bodyh2ofraction: string;
+  weight: string | number;
+  bodyfatfraction: string | number;
+  bodyh2ofraction: string | number;
 }
 
 // ConfirmWeight Component
 const ConfirmWeight: React.FC<{ weightData: WeightReading }> = ({ weightData }) => {
   const formattedDate = new Date(weightData.date).toLocaleDateString();
   const weight = `${weightData.weight} lbs`; // Weight in lbs
-  const bodyFat = `${(parseFloat(weightData.bodyfatfraction) * 100).toFixed(1)}%`;
-  const bodyWater = `${(parseFloat(weightData.bodyh2ofraction) * 100).toFixed(1)}%`;
+  const bodyFat = `${(parseFloat(String(weightData.bodyfatfraction)) * 100).toFixed(1)}%`;
+  const bodyWater = `${(parseFloat(String(weightData.bodyh2ofraction)) * 100).toFixed(1)}%`;
 
   return (
     <Container maxWidth="sm" sx={{ marginY: 5 }}>

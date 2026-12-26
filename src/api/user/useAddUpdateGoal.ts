@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Goal } from "../../types/types";
+import type { ApiAddGoalRequest, ApiAddGoalResponse } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export function useAddUpdateGoal() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const addUpdateGoal = async (goal: Goal): Promise<boolean> => {
+  const addUpdateGoal = async (goal: ApiAddGoalRequest): Promise<boolean> => {
     setLoading(true);
     setError(null);
 
@@ -22,6 +22,8 @@ export function useAddUpdateGoal() {
       });
 
       if (!res.ok) throw new Error("Failed to add or update goal.");
+      const savedGoal: ApiAddGoalResponse = await res.json();
+      if (!savedGoal) throw new Error("The goal was not returned after saving.");
       setLoading(false);
       return true;
     } catch (err: unknown) {

@@ -11,7 +11,7 @@ import { getUniqueTags } from '../utilities/tagUtilities';
 import LinearLoader from './loaders/LinearLoader';
 import { rideUrlHelper } from './formatters/rideUrlHelper';
 import RideDataFilter, { FilterObject } from './filters2/RideDataFilter';
-import type { ApiRideList } from '../types/types';
+import type { ApiRideList, ApiSaveTagAssignmentsRequest } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type RideListComponentProps = {
@@ -184,13 +184,15 @@ const RideListComponent = ( { date, year, month, dow, dom, cluster, years, start
 
   const handleOnSaveTags = (locationId : number | string | null, assignmentId : number | string | null, tags: string[]) =>{
     const token = localStorage.getItem('token');
+    if (locationId == null || assignmentId == null) return;
+    const payload: ApiSaveTagAssignmentsRequest = {
+      locationId: Number(locationId),
+      assignmentId: Number(assignmentId),
+      tags,
+    };
     axios.post(
       `${API_BASE_URL}/user/saveTagAssignments`,
-      {
-        locationId,
-        assignmentId,
-        tags
-      },
+      payload,
       {
         headers: {
           'Content-Type': 'application/json',
