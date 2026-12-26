@@ -4,6 +4,7 @@ import { Paper, TextField, Button, Typography, Box } from '@mui/material';
 import { makeStyles } from '@mui/styles';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import type { ApiLoginRequest, ApiLoginResponse } from '../../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const useStyles = makeStyles(() => ({
@@ -35,7 +36,8 @@ const Login: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await axios.post(`${API_BASE_URL}/riders/login`, { username, password });
+      const payload: ApiLoginRequest = { username, password };
+      const response = await axios.post<ApiLoginResponse>(`${API_BASE_URL}/riders/login`, payload);
       const { token } = response.data;
       localStorage.setItem('token', token);  // Save token for future requests
       navigate('/');

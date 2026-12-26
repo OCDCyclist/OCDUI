@@ -110,9 +110,15 @@ const BikesComponent = () => {
 
   const handleSaveBike = async () => {
     if (!editBike || selectedBike == null) return;
-    const bikeToSave: Bike = {
-      ...selectedBike,
-      ...editBike,
+    const bikeToSave = {
+      bikeid: editBike.bikeid ?? selectedBike.bikeid,
+      bikename: editBike.bikename ?? selectedBike.bikename,
+      brand: editBike.brand ?? selectedBike.brand ?? '',
+      make: editBike.make ?? selectedBike.make ?? '',
+      isdefault: editBike.isdefault ?? selectedBike.isdefault,
+      retired: editBike.retired ?? selectedBike.retired,
+      stravaname: editBike.stravaname ?? selectedBike.stravaname,
+      stravaid: editBike.stravaid ?? selectedBike.stravaid,
     };
 
     const success = await addUpdateBike(bikeToSave);

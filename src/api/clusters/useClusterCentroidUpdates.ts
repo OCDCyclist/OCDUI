@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ApiSetCentroidColorRequest, ApiSetCentroidNameRequest } from '../../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useClusterCentroidUpdates = (token: string) => {
@@ -30,8 +31,8 @@ export const useClusterCentroidUpdates = (token: string) => {
     }
   };
 
-  const setName = (payload: {clusterId: string | number, cluster: number, name: string}) => postAction('name', payload);
-  const setColor = (payload: {clusterId: string | number, cluster: number, color: string}) => postAction('color', payload);
+  const setName = (payload: ApiSetCentroidNameRequest) => postAction('name', payload);
+  const setColor = (payload: ApiSetCentroidColorRequest) => postAction('color', payload);
 
   return { setName, setColor, loading, error };
 };

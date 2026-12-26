@@ -16,7 +16,8 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { isTokenValid } from '../utilities/jwtUtils';
-import { Bike, RideData } from '../types/types';
+import { Bike } from '../types/types';
+import type { ApiAddRideRequest, ApiAddRideResponse } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const AddRideForm: React.FC = () => {
@@ -43,7 +44,7 @@ const AddRideForm: React.FC = () => {
   const [trainer, setTrainer] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false); // For loading state
   const [error, setError] = useState<string | null>(null); // For error state
-  const [rideData, setRideData] = useState<RideData>(); // For success response
+  const [rideData, setRideData] = useState<ApiAddRideResponse>(); // For success response
 
   const navigate = useNavigate();
 
@@ -101,7 +102,7 @@ const AddRideForm: React.FC = () => {
     const token = localStorage.getItem('token'); // Retrieve token from localStorage
     const formattedDateTime = `${date} ${time}`;
     // Build the payload
-    const payload = {
+    const payload: ApiAddRideRequest = {
       date: formattedDateTime,
       distance: Number(distance),
       speedAvg: Number(speedAvg),
@@ -118,7 +119,7 @@ const AddRideForm: React.FC = () => {
       elevationGain: Number(elevationGain),
       elapsedTime: formatElapsedTime(),
       powerNormalized: Number(powerNormalized),
-      trainer
+      trainer: trainer === 1 ? 1 : 0
     };
 
     try {
@@ -132,7 +133,7 @@ const AddRideForm: React.FC = () => {
       });
 
       if (response.ok) {
-        const data = await response.json();
+        const data: ApiAddRideResponse = await response.json();
         setRideData(data);
         setLoading(false);
       } else {
@@ -147,7 +148,7 @@ const AddRideForm: React.FC = () => {
 
   // Handle add another ride button
   const handleAddAnotherRide = () => {
-    setRideData(null as unknown as RideData); // Clear success state to show form again
+    setRideData(undefined);
   };
 
   // Handle navigation to dashboard
@@ -156,7 +157,7 @@ const AddRideForm: React.FC = () => {
   };
 
   // Read-Only Success Component
-  const RideSuccess = ({ ride }: { ride: RideData }) => (
+  const RideSuccess = ({ ride }: { ride: ApiAddRideResponse }) => (
     <Container maxWidth="sm" sx={{ marginY: 5 }}>
       <Paper elevation={3} sx={{ padding: 4 }}>
         <Typography variant="h5" align="center" component={"span"} gutterBottom>

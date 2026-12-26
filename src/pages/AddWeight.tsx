@@ -12,6 +12,7 @@ import {
   Alert,
 } from '@mui/material';
 import ConfirmWeight from '../components/user/ConfirmWeight';
+import type { ApiAddWeightRequest, ApiAddWeightResponse } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const getTodayDate = () => {
@@ -26,9 +27,9 @@ const getTodayDate = () => {
 // WeightReading Interface
 interface WeightReading {
   date: string;
-  weight: string;
-  bodyfatfraction: string;
-  bodyh2ofraction: string;
+  weight: string | number;
+  bodyfatfraction: string | number;
+  bodyh2ofraction: string | number;
 }
 
 const defaultWeightMeasurement: WeightReading = {date: getTodayDate(), weight: "150", bodyfatfraction: "0.10", bodyh2ofraction: "0.55" };
@@ -41,7 +42,7 @@ const AddWeightForm: React.FC = () => {
   const [bodyh2ofraction, setBodyh2ofraction] = useState<number | string>('');
   const [loading, setLoading] = useState<boolean>(false); // For loading state
   const [error, setError] = useState<string | null>(null); // For error state
-  const [weightData, setWeightData] = useState<WeightReading>(null as unknown as WeightReading); // For success response
+  const [weightData, setWeightData] = useState<WeightReading | null>(null);
 
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,7 +61,7 @@ const AddWeightForm: React.FC = () => {
 
     const formattedDateTime = `${date}`;
     // Build the payload
-    const payload = {
+    const payload: ApiAddWeightRequest = {
       date: formattedDateTime,
       weight: Number(weight),
       bodyfatfraction: Number(bodyfatfraction) / 100.0,
@@ -78,8 +79,13 @@ const AddWeightForm: React.FC = () => {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        setWeightData(data);
+        const data: ApiAddWeightResponse | null = await response.json();
+        if (data) {
+          setWeightData(data);
+        } else {
+          setWeightData(defaultWeightMeasurement);
+          setError('No weight measurement was returned');
+        }
       } else {
         setWeightData(defaultWeightMeasurement);
         setError('Failed to add weight');
