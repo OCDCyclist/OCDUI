@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, Tab, Tabs, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogTitle, DialogContent, Container, Typography } from '@mui/material';
 import axios from 'axios';
 import RideListComponent from './RideListComponent';
-import { CumulativeData } from '../types/types';
+import type { ApiCumulativeData, CumulativeData } from '../types/types';
 import RideDataFilter, { FilterObject } from './filters2/RideDataFilter';
 import { cummulativeUrlHelper } from './formatters/cummulativeUrlHelper';
 import { formatCummulativeHelper } from './formatters/formatCummulativeHelper';
@@ -51,7 +51,7 @@ const CummulativeDataComponent = ({ years }: CummulativeDataComponentProps) => {
 
     setLoadingState({ loading: true, message: theMessage });
 
-    axios.get(url, {
+    axios.get<ApiCumulativeData>(url, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

@@ -1,4 +1,4 @@
-import { FetchUserZoneResult } from "../../types/types";
+import type { ApiUserZones, FetchUserZoneResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchUserZones = async (token: string): Promise<FetchUserZoneResult> => {
@@ -12,7 +12,7 @@ export const fetchUserZones = async (token: string): Promise<FetchUserZoneResult
     });
 
     if (response.ok) {
-      const zones = await response.json();
+      const zones: ApiUserZones = await response.json();
       return { zones, error: null };
     } else {
       return { zones: [], error: 'Failed to fetch zones' };

@@ -78,8 +78,8 @@ const BikesComponent = () => {
 
     if (!sortConfig.key) return filtered;
         return [...filtered].sort((a, b) => {
-            const valA = a[sortConfig.key!];
-            const valB = b[sortConfig.key!];
+            const valA = a[sortConfig.key!] ?? '';
+            const valB = b[sortConfig.key!] ?? '';
             if (valA < valB) return sortConfig.direction === 'asc' ? -1 : 1;
             if (valA > valB) return sortConfig.direction === 'asc' ? 1 : -1;
             return 0;

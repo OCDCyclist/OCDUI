@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { FetchWeightDataResult } from "../../types/types";
+import type { ApiWeightHistory, FetchWeightDataResult, WeightData } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const useFetchWeightData = (token: string, period: string): FetchWeightDataResult => {
-  const [weightData, setWeightData] = useState([]);
+  const [weightData, setWeightData] = useState<WeightData[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -25,7 +25,7 @@ export const useFetchWeightData = (token: string, period: string): FetchWeightDa
           throw new Error("Failed to fetch rider weight data");
         }
 
-        const weightData = await response.json();
+        const weightData: ApiWeightHistory = await response.json();
         setWeightData(weightData);
       } catch (error) {
         setError(error instanceof Error ? error.message : "Unknown error");

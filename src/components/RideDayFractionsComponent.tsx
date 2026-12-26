@@ -13,14 +13,10 @@ import {
   Container,
 } from '@mui/material';
 import axios from 'axios';
+import type { ApiRideDayFractions } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-interface RideDayFractionsData {
-  year_month: string;
-  ride_days_count: number;
-  days_in_month: number;
-  fraction_of_days_with_rides: number;
-}
+type RideDayFractionsData = ApiRideDayFractions[number];
 
 const TabPanel = ({ children, value, index }: { children: React.ReactNode; value: number; index: number }) => {
   return (
@@ -41,7 +37,7 @@ const RideDayFractionsComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios
-      .get(`${API_BASE_URL}/ocds/ridedayfractions`, {
+      .get<ApiRideDayFractions>(`${API_BASE_URL}/ocds/ridedayfractions`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,

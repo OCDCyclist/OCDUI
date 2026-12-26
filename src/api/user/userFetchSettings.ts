@@ -1,4 +1,4 @@
-import { FetchUserSettingResult } from "../../types/types";
+import type { ApiUserSettings, FetchUserSettingResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchUserSettings = async (token: string): Promise<FetchUserSettingResult> => {
@@ -12,7 +12,7 @@ export const fetchUserSettings = async (token: string): Promise<FetchUserSetting
     });
 
     if (response.ok) {
-      const settings = await response.json();
+      const settings: ApiUserSettings = await response.json();
       return { settings, error: null };
     } else {
       return { settings: [], error: 'Failed to fetch user settings' };

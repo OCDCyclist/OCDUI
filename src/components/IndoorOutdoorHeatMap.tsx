@@ -7,7 +7,7 @@ import {
   CircularProgress,
 } from "@mui/material";
 import axios from "axios";
-import { IndoorOutdoorData } from "../types/types";
+import type { ApiIndoorOutdoorData, IndoorOutdoorData } from "../types/types";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -49,7 +49,7 @@ export const IndoorOutdoorHeatMap: React.FC = () => {
     const token = localStorage.getItem("token");
 
     axios
-      .get(`${API_BASE_URL}/ocds/outdoorindooryearmonth`, {
+      .get<ApiIndoorOutdoorData>(`${API_BASE_URL}/ocds/outdoorindooryearmonth`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {

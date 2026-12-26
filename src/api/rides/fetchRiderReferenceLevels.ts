@@ -1,4 +1,4 @@
-import { FetchRiderReferenceLevelResult } from "../../types/types";
+import type { ApiReferenceLevels, FetchRiderReferenceLevelResult } from "../../types/types";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const fetchRiderReferenceLevels = async (token: string): Promise<FetchRiderReferenceLevelResult> => {
@@ -12,7 +12,7 @@ export const fetchRiderReferenceLevels = async (token: string): Promise<FetchRid
     });
 
     if (response.ok) {
-      const referenceLevels = await response.json();
+      const referenceLevels: ApiReferenceLevels = await response.json();
       return { referenceLevels, error: null };
     } else {
       return { referenceLevels: [], error: 'Failed to fetch rider reference levels' };

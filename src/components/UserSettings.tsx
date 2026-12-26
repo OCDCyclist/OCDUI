@@ -71,7 +71,7 @@ const UserSettingsTable: React.FC<UserSettingsTableProps> = ({ refreshCallback }
         latest.propertyvaluestring &&
         latest.propertyvaluestring.toLowerCase() !== "null"
           ? latest.propertyvaluestring
-          : latest.propertyvalue.toString();
+          : latest.propertyvalue?.toString() ?? "";
 
       return { property, date: latest.date, value: display, all: list };
     });

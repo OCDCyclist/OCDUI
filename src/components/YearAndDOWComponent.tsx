@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Tab, Tabs, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogTitle, DialogContent, Container } from '@mui/material';
 import axios from 'axios';
-import { YearAndDOWData } from '../types/types';
+import type { ApiYearAndDOW, YearAndDOWData } from '../types/types';
 import RideListComponent from './RideListComponent';
 import { formatDateHelper } from '../components/formatters/formatDateHelper';
 import { formatYearAndDOWData } from './formatters/formatYearAndDOWData';
@@ -28,7 +28,7 @@ const YearAndDOWComponent = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    axios.get(`${API_BASE_URL}/ocds/yearanddow`, {
+    axios.get<ApiYearAndDOW>(`${API_BASE_URL}/ocds/yearanddow`, {
       method: 'GET',
       headers: {
           'Content-Type': 'application/json',

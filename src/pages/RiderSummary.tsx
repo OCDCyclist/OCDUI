@@ -9,55 +9,15 @@ import {
     Box,
 } from '@mui/material';
 import './RiderSummary.css'; // Importing CSS for additional styling
+import type { ApiRiderSummary } from '../types/types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-interface RiderSummaryData {
-    date: string;
-    miles_today_actual: string;
-    miles_week_actual: string;
-    miles_month_actual: string;
-    miles_year_actual: string;
-    miles_alltime_actual: string;
-    miles_week_target: string;
-    miles_month_target: string;
-    miles_year_target: string;
-    miles_week_delta: string;
-    miles_month_delta: string;
-    miles_year_delta: string;
-    miles_week_perday: string;
-    miles_month_perday: string;
-    miles_year_perday: string;
-    miles_alltime_perday: string;
-    elevation_today_actual: string;
-    elevation_week_actual: string;
-    elevation_month_actual: string;
-    elevation_year_actual: string;
-    elevation_alltime_actual: string;
-    elevation_alltime_perday: string;
-    time_today_actual: string;
-    time_week_actual:string;
-    time_month_actual: string;
-    time_year_actual: string;
-    time_alltime_actual: string;
-    time_week_target: string;
-    time_month_target: string;
-    time_year_target: string;
-    time_week_delta: string;
-    time_month_delta: string;
-    time_year_delta: string;
-    time_week_perday: string;
-    time_month_perday: string;
-    time_year_perday: string;
-    time_alltime_perday: string;
-    total_days_alltime: number;
-}
 
 interface RiderSummaryProps {
     paperWidth?: number; // Optional prop to control the width of the Paper component
 }
 
 const RiderSummary: React.FC<RiderSummaryProps> = () => {
-    const [summaryData, setSummaryData] = useState<RiderSummaryData | null>(null);
+    const [summaryData, setSummaryData] = useState<ApiRiderSummary | null>(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -82,7 +42,7 @@ const RiderSummary: React.FC<RiderSummaryProps> = () => {
                 return;
             }
 
-            const data: RiderSummaryData = await response.json();
+            const data: ApiRiderSummary = await response.json();
             setSummaryData(data);
         };
 
