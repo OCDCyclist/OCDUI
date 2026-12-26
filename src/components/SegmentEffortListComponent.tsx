@@ -25,7 +25,7 @@ const SegmentEffortListComponent = ({ segmentId, month, dow }: SegmentEffortList
   const [showFilters, setShowFilters] = useState<boolean>(false);
   const [showAll, setShowAll] = useState<boolean>(false);
   const [tableHeight, setTableHeight] = useState(window.innerHeight - 190);
-  const [refreshData, setRefreshData] = useState(false);
+  const [refreshData] = useState(false);
 
   const [selectedDays, setSelectedDays] = useState<{ [key: string]: boolean }>(dayFilterDefault);
   const [selectedMonths, setSelectedMonths] = useState<{ [key: string]: boolean }>(

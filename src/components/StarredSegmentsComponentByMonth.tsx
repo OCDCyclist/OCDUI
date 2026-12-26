@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import axios from 'axios';
 import SegmentEffortListComponent from './SegmentEffortListComponent';
-import { SegmentEffortByMonthWithTags, Tagable } from '../types/types';
+import { SegmentEffortByMonthWithTags } from '../types/types';
 import TagChips from './TagChips';
 import TagFilter from './TagFilter';
 import { filterByTag, getUniqueTags } from '../utilities/tagUtilities';
