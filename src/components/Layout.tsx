@@ -3,15 +3,17 @@ import OCDCyclistAppBar from './OCDCyclistAppBar';
 import { Outlet } from 'react-router-dom';
 import { Box, Toolbar } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/AuthContext';
 
 const drawerWidth = 240;
 
 const Layout: React.FC = () => {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const handleLogout = () => {
-    localStorage.removeItem('token'); // Clear the token
+    logout();
     navigate('/login'); // Redirect to login
   };
 
