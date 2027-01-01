@@ -52,6 +52,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/AuthContext';
 import LoginStatus from './authentication/LoginStatus';
 import JoinFullIcon from '@mui/icons-material/JoinFull';
+import RiderJobStatusIndicator from './RiderJobStatusIndicator';
 
 const drawerWidth = 240;
 
@@ -68,7 +69,7 @@ const OCDCyclistAppBar: React.FC<OCDCyclistAppBarProps> = ({
 }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md')); // md ~ tablet breakpoint
-  const isAuthenticated = useAuth();
+  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
   const [selectedItem, setSelectedItem] = useState<string>('');
@@ -193,9 +194,21 @@ const OCDCyclistAppBar: React.FC<OCDCyclistAppBarProps> = ({
           <IconButton color="inherit" edge="start" onClick={onMenuClick} sx={{ marginRight: 2 }}>
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" sx={{ flexGrow: 1 }} component="span">
+          <Typography
+            variant="h6"
+            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
+            component="span"
+          >
             OCD Cyclist
           </Typography>
+          <Typography
+            variant="h6"
+            sx={{ flexGrow: 1, display: { xs: 'block', sm: 'none' }, fontSize: '1rem' }}
+            component="span"
+          >
+            OCD
+          </Typography>
+          <RiderJobStatusIndicator />
           <LoginStatus
             onLogin={handleLoginLogout}
             onLogout={handleLoginLogout}
