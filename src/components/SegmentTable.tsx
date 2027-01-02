@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Dialog, DialogTitle, DialogContent } from "@mui/material";
 import { SegmentEffortMini } from "../types/types";
-import { formatElapsedTimeShort } from "../utilities/formatUtilities";
+import { formatElapsedTimeShort, formatTime } from "../utilities/formatUtilities";
 import SegmentEffortListComponent from "./SegmentEffortListComponent";
 
 interface SegmentTableProps {
@@ -118,8 +118,8 @@ const SegmentTable: React.FC<SegmentTableProps> = ({ segmentEfforts }) => {
                 <TableCell align="left">{effort.name}</TableCell>
                 <TableCell align="center">{formatElapsedTimeShort(effort.elapsed_time)}</TableCell>
                 <TableCell align="center">{formatElapsedTimeShort(effort.moving_time)}</TableCell>
-                <TableCell align="right">{new Date(effort.starttime).toLocaleTimeString()}</TableCell>
-                <TableCell align="right">{new Date(effort.endtime).toLocaleTimeString()}</TableCell>
+                <TableCell align="right">{formatTime(effort.starttime)}</TableCell>
+                <TableCell align="right">{formatTime(effort.endtime)}</TableCell>
                 <TableCell align="right">{effort.average_watts}</TableCell>
                 <TableCell align="right">{effort.average_heartrate}</TableCell>
                 <TableCell align="right">{effort.max_heartrate}</TableCell>
