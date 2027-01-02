@@ -18,16 +18,27 @@ export function formatElapsedTimeShort(seconds: number): string {
 }
 
 export const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const rideDate = dateString.match(
+      /^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/
+    );
+    const date = rideDate
+      ? new Date(Date.UTC(
+          Number(rideDate[1]),
+          Number(rideDate[2]) - 1,
+          Number(rideDate[3]),
+        ))
+      : new Date(dateString);
 
     const datePart = new Intl.DateTimeFormat('en-US', {
       month: '2-digit',
       day: '2-digit',
       year: 'numeric',
+      ...(rideDate ? { timeZone: 'UTC' } : {}),
     }).format(date);
 
     const weekdayPart = new Intl.DateTimeFormat('en-US', {
       weekday: 'short',
+      ...(rideDate ? { timeZone: 'UTC' } : {}),
     }).format(date);
 
     return `${datePart} ${weekdayPart}`;
@@ -39,22 +50,35 @@ export const formatDateUTCAsLocal = (utcDateString: string): string => {
 };
 
 export const formatDateTime = (dateString: string) => {
-    const date = new Date(dateString);
+    const match = dateString.match(
+      /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/
+    );
+    if (match) {
+      return `${match[2]}/${match[3]}/${match[1]} ${match[4]}:${match[5]}:${match[6] ?? '00'}`;
+    }
 
+    const date = new Date(dateString);
     const datePart = new Intl.DateTimeFormat('en-US', {
       month: '2-digit',
       day: '2-digit',
       year: 'numeric',
     }).format(date);
-
-     // Format the time part
     const timePart = date.toLocaleTimeString('en-US', {
-        hour12: false, // Ensures 24-hour format
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
     });
     return `${datePart} ${timePart}`;
+};
+
+export const formatTime = (dateString: string) => {
+  const match = dateString.match(
+    /^\d{4}-\d{2}-\d{2}[T\s](\d{2}):(\d{2})(?::(\d{2}))?/
+  );
+  if (match) return `${match[1]}:${match[2]}:${match[3] ?? '00'}`;
+  const formatted = formatDateTime(dateString).split(' ');
+  return formatted[formatted.length - 1] ?? dateString;
 };
 
 export const formatNumber = (num: number) => {
