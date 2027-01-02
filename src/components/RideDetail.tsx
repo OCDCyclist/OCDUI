@@ -21,7 +21,7 @@ import {
   Tab,
   Box,
 } from '@mui/material';
-import { formatBoolean, formatDate, formatInteger, formatNumber, formatPercent, isTextPresent } from '../utilities/formatUtilities';
+import { formatBoolean, formatInteger, formatNumber, formatPercent, formatRideDateTime, isTextPresent } from '../utilities/formatUtilities';
 import { useNavigate } from 'react-router-dom';
 import { Bike, HRRRow, MatchRow, MetricRow, ReferenceLevel, RideData, SegmentEffortMini, UserZone, ZoneType } from '../types/types';
 import { isBooleanString, isStringInteger, isStringNumber } from '../utilities/validation';
@@ -550,7 +550,7 @@ const RideDetail = ({ rideData: initialRideData, onRideUpdated, onClose }: RideD
                       <Button variant="text" color="primary" onClick={( () => {
                           handleFieldClick('date', rideData.date)
                         })}>
-                        {formatDate(rideData.date)}
+                        {formatRideDateTime(rideData.date)}
                       </Button>
                     )}
                   </TableCell>

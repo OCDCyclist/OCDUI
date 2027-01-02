@@ -49,6 +49,31 @@ export const formatDateUTCAsLocal = (utcDateString: string): string => {
   return utcDateString.slice(0, 10); // "2022-10-29"
 };
 
+export const formatRideDateTime = (dateString: string) => {
+  const match = dateString.match(
+    /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/
+  );
+  if (!match) return formatDate(dateString);
+
+  const date = new Date(Date.UTC(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3]),
+  ));
+  const datePart = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+  const hour = Number(match[4]);
+  const displayHour = hour % 12 || 12;
+  const period = hour < 12 ? 'AM' : 'PM';
+
+  return `${datePart} · ${displayHour}:${match[5]} ${period}`;
+};
+
 export const formatDateTime = (dateString: string) => {
     const match = dateString.match(
       /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/
